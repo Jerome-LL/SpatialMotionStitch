@@ -1,0 +1,8 @@
+# Only source files and release documentation belong here.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/inference.py
+!/cfms.py
+!/fwmc.py
