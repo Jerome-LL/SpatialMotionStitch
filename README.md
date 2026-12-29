@@ -9,8 +9,6 @@
 
 **SpatialMotionStitch** stitches two synchronized video streams into a panorama, one frame pair at a time. It stabilizes the motion of four image corners across frames and corrects local parallax within each pair. This keeps the temporal state small and avoids estimating dense optical flow between consecutive frames.
 
-> **Inference only.** This repository contains the model definitions and online inference code. Training scripts and pretrained weights are not included. Running the model requires compatible CFMS and FWMC checkpoints.
-
 ## Framework
 
 [![Two synchronized views pass through feature matching, four-corner trajectory stabilization, pixel-wise motion compensation and mask-weighted blending.](assets/framework.png)](assets/framework.png)
@@ -58,7 +56,7 @@ sequence/
 
 ### Run a sequence
 
-Replace the two checkpoint paths with your own files. Each checkpoint can be a PyTorch state dictionary or a dictionary with the weights under `model`. Choose an output directory that does not yet exist.
+Set `--cfms` and `--fwmc` to the corresponding checkpoint paths and choose a new output directory. The loader accepts a PyTorch state dictionary or a dictionary with weights under `model`.
 
 ```bash
 python inference.py sequence output --cfms /path/to/cfms.pth --fwmc /path/to/fwmc.pth
