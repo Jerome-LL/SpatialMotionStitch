@@ -15,9 +15,9 @@
 
 *Figure 2 from the manuscript. The blue block stabilizes global motion over time. The yellow block refines alignment within the current frame pair.* [View full size](assets/framework.png)
 
-1. **[Cross-frame motion stabilization (CFMS)](cfms.py)** uses ORB matches and MAGSAC to estimate the displacement of four image corners. Starting with the third pair, a GRU uses match confidence to balance the current observation against a prediction from the two previous stabilized offsets.
-2. **[Frame-wise motion compensation (FWMC)](fwmc.py)** projects both views onto a shared intermediate plane. Bidirectional correlations between aligned ResNet-18 features guide local corrections in and around the overlap.
-3. **[One-pass rendering](fwmc.py)** combines the global and local transformations before sampling each input image once. Validity masks determine how much each view contributes to the panorama.
+1. **[Cross-frame motion stabilization (CFMS)](models/cfms.py)** stabilizes the four corner displacements estimated by [ORB matching and MAGSAC](utils/matching.py). The first two pairs initialize the trajectory. From the third pair, a GRU uses match confidence to balance the current observation against a prediction from the two previous stabilized offsets.
+2. **[Frame-wise motion compensation (FWMC)](models/fwmc.py)** projects both views onto a shared intermediate plane. Bidirectional correlations between aligned ResNet-18 features guide local corrections in and around the overlap.
+3. **One-pass rendering** combines the global and local transformations before [sampling each input image once](utils/geometry.py). Validity masks determine how much each view contributes to the panorama.
 
 ## Visual comparison
 

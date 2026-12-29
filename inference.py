@@ -7,8 +7,10 @@ import cv2
 import numpy as np
 import torch
 
-from cfms import CFMS, Matcher, SIZE
-from fwmc import FWMC
+from models.cfms import CFMS
+from models.fwmc import FWMC
+from utils.geometry import SIZE
+from utils.matching import Matcher
 
 
 def load(module, path, device):
